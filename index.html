@@ -166,7 +166,7 @@ repeating-radial-gradient(circle,#0d0d0f 0 1.4px,#1a1b1f 1.6px 2.6px),#111;box-s
 .book input,.book select,.book textarea{font:17px Archivo,sans-serif;color:#04121d;background:transparent;border:0;border-bottom:1.5px solid rgba(4,18,29,.5);border-radius:0;padding:10px 0;min-height:46px}
 .book .wide{grid-column:1/-1}
 .book .pill{background:#04121d;color:#fff}
-#sent{font-size:15px;margin:0}
+.book .hello{display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap;margin-top:40px;max-width:1240px}.book .hello p{margin:0;font-size:clamp(17px,1.6vw,21px);max-width:34ch}
 
 footer{padding:clamp(80px,12vh,120px) max(2.4vw,16px) 28px}
 footer h2{margin:0;font-size:clamp(60px,10vw,170px);display:flex;flex-wrap:wrap;gap:0 .25em;align-items:baseline}
@@ -643,22 +643,17 @@ header .avatar{text-decoration:none;font-size:14px;font-weight:700;letter-spacin
 
 <section class="book" id="book">
 <h2 class="heavy">Say <span class="serif"><i>hello.</i></span></h2>
-<form id="form">
-<label for="f-name">Name<input id="f-name" type="text" autocomplete="name"></label>
-<label for="f-email">Email<input id="f-email" type="email" autocomplete="email"></label>
-<label for="f-type">About<select id="f-type"><option>Work together</option><option>A photo shoot</option><option>A DJ set</option><option>Just saying hi</option></select></label>
-<label for="f-date">Date, if any<input id="f-date" type="date"></label>
-<label class="wide" for="f-note">Message<textarea id="f-note" rows="2"></textarea></label>
-<div class="wide" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button class="pill" type="submit"><span data-roll>Send it</span></button><p id="sent" role="status"></p></div>
-</form>
+<div class="hello">
+<p>Working together, a photo shoot, a DJ set, or just saying hi. Send me an email.</p>
+<a class="pill" href="mailto:maanav.patel18@gmail.com"><span data-roll>Email me</span></a>
+</div>
 </section>
 </main>
 
 <footer data-bg="#070b10" data-ink="#eef3f6">
 <h2 class="heavy">Based in <span class="serif"><i>Chicago.</i></span></h2>
-<div class="fl"><span>Maanav Patel · Chicago · © 2026</span><nav aria-label="Elsewhere"><a href="#top"><span data-roll>LinkedIn</span></a><a href="#top"><span data-roll>Instagram</span></a><a href="#top"><span data-roll>Résumé</span></a><a href="#book"><span data-roll>Email</span></a></nav></div>
+<div class="fl"><span>Maanav Patel · Chicago · © 2026</span><nav aria-label="Elsewhere"><a href="https://linkedin.com/in/maanavp/" target="_blank" rel="noopener"><span data-roll>LinkedIn</span></a><a href="https://www.maanavpatel.com/Maanav%20Patel%20Resume%20-%202026.pdf" target="_blank" rel="noopener"><span data-roll>Résumé</span></a><a href="mailto:maanav.patel18@gmail.com"><span data-roll>Email</span></a></nav></div>
 </footer>
-<p class="note">Concept. Links are placeholders for your own.</p>
 
 <dialog id="sheet" aria-labelledby="shT"><div class="sh-art"><div class="sh-glow"></div><div class="sh-ill"></div><button class="sh-x" type="button" aria-label="Close">×</button></div><div class="sh-body" data-lenis-prevent></div><i class="sh-glare" aria-hidden="true"></i></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -996,7 +991,6 @@ document.querySelectorAll('[data-roll]').forEach(el => {
   const t = el.textContent; el.setAttribute('aria-label', t);
   el.innerHTML = [...t].map((c,i) => `<span class="ch" aria-hidden="true" data-c="${c === ' ' ? '\u00a0' : c}" style="transition-delay:${i*14}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
 });
-$('form').addEventListener('submit', e => { e.preventDefault(); $('sent').textContent = 'This is a concept, so nothing was sent.'; });
 
 /* clock, like the corner of a TV home screen */
 const fmt = new Intl.DateTimeFormat('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/Chicago'});
@@ -1220,7 +1214,6 @@ if(motion){
 }
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>(function(){const r=document.getElementById("rot");const w=[...document.querySelectorAll("#mani .rw")];if(!r||!w.length)return;const fit=el=>{r.style.width=el.offsetWidth+"px";};addEventListener("load",()=>fit(w[0]));if(document.fonts)document.fonts.ready.then(()=>fit(w.find(x=>x.classList.contains("on"))));if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let i=0;setInterval(()=>{const n=(i+1)%w.length;fit(w[n]);w[i].classList.remove("on");w[n].classList.add("on");i=n;},2600);})();</script>
 </body>
 </html>
